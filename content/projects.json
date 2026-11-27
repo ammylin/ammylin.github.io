@@ -112,15 +112,15 @@
     "takeaway": "Turning off neuron 2 changed five of the 32 predictions. Its contribution pushed the model toward a negative answer, but it also activated for positive inputs. Calling it an exclusively negative detector would have missed that distinction.",
     "limitation": "This is a six-word task that ignores word order. The 32 combinations include the training data, and only four examples were held out. The findings describe one seeded toy model, not how a language model understands real sentences.",
     "credits": "Investigation by Ammy Lin, building on a team starter-model exercise for AIPI 590. The notebook explains which training results were reproduced.",
-    "github": "https://github.com/ammylin/AIPI590_mechanistic_interpretability_wk7",
+    "github": "https://github.com/ammylin/aipi590-ml-investigations/tree/main/mechanistic-interpretability",
     "image": "/assets/images/neuron-ablation.webp",
     "image_alt": "Two charts showing changes in predicted labels and output scores when each of four hidden neurons is turned off",
     "image_caption": "The ablation results saved in my investigation notebook. These cover all 32 allowed word combinations, including the training examples.",
-    "image_source": "https://github.com/ammylin/AIPI590_mechanistic_interpretability_wk7/blob/main/mechanistic_investigation.ipynb",
+    "image_source": "https://github.com/ammylin/aipi590-ml-investigations/blob/main/mechanistic-interpretability/mechanistic_investigation.ipynb",
     "additional_links": [
       {
         "label": "Read the notebook",
-        "url": "https://github.com/ammylin/AIPI590_mechanistic_interpretability_wk7/blob/main/mechanistic_investigation.ipynb"
+        "url": "https://github.com/ammylin/aipi590-ml-investigations/blob/main/mechanistic-interpretability/mechanistic_investigation.ipynb"
       }
     ]
   },
@@ -419,11 +419,11 @@
     "takeaway": "The materials give students a small project to work through while learning how to test and run their code consistently. The repository includes the setup instructions and example files.",
     "limitation": "This is an introductory exercise. The application is intentionally small so students can concentrate on setup, tests, containers, and automation.",
     "credits": "Teaching demo prepared by Ammy Lin for IDS 706 at Duke University.",
-    "github": "https://github.com/ammylin/IDS706-demo-wk-1",
+    "github": "https://github.com/ammylin/data-engineering-teaching",
     "additional_links": [
       {
         "label": "Containerization example",
-        "url": "https://github.com/ammylin/IDS706-container-demo-wk5"
+        "url": "https://github.com/ammylin/data-engineering-teaching/tree/main/containerization"
       }
     ],
     "motif": "teaching",
