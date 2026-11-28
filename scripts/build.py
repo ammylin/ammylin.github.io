@@ -21,7 +21,7 @@ BASE = CONFIG['url'].rstrip('/')
 POSTS = DATA['posts']
 PAGES = {p['slug']: p for p in DATA['pages']}
 E = escape
-NAV = [('/projects/', 'Projects'), ('/about/', 'About'), ('/beyond/', 'Music & more')]
+NAV = [('/', 'Home'), ('/projects/', 'Projects'), ('/about/', 'About'), ('/beyond/', 'Music & more')]
 BUILT = []
 ASSETS = {name: f'/assets/{name}?v={hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]}'
           for name in ['style.css', 'portfolio.css', 'main.js']}
@@ -158,7 +158,7 @@ def home():
     <section class="background-note wrap"><figure class="background-photo"><img src="{DATA['landscape']}" alt="Ammy sitting on a rocky shoreline, looking out over the water" width="1600" height="1280" loading="lazy" decoding="async"></figure><div><p class="eyebrow">My background</p><h2>A little<br><em>about me.</em></h2><p>I graduated from Carleton College with majors in mathematics and Chinese and a minor in music performance. While I was there, I worked with other students on math, writing, and public speaking. Teaching has continued to be part of my life since then, both in music lessons and now at Duke.</p><a class="text-link" href="/about/">More about me {arrow()}</a></div></section>
     <section class="beyond-teaser wrap"><div class="beyond-teaser-copy"><p class="eyebrow">Outside of data science</p><h2>Music, writing,<br><em>and other things.</em></h2><p>I started with piano, then took up flute and viola in sixth grade. In college, I joined the Chinese Music Ensemble and began learning the dizi (Chinese bamboo flute). You can find a few performances here, along with some of my earlier writing.</p><a class="text-link" href="/beyond/">Music &amp; writing {arrow()}</a></div><figure class="teaser-music-photo"><img src="/assets/images/ammy-lin-dizi-studio.webp" alt="Ammy playing dizi in a recording studio" width="1600" height="899" loading="lazy" decoding="async"></figure></section>
     <section class="hello-section wrap"><p class="eyebrow">Get in touch</p><h2>Feel free to<br><em>say hello!</em></h2><p>If you’d like to connect or chat, you can reach me by email.</p><a class="text-link" href="/contact/">Get in touch {arrow()}</a></section>"""
-    page('/','',body)
+    page('/','',body,active='/')
 
 def build_about():
     biography=content('about')

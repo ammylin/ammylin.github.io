@@ -45,7 +45,7 @@ When editing copy, use Ammy’s original essays and About page as the voice refe
 
 ## Site structure
 
-The main navigation is **Projects**, **About**, and **Music & more**, plus contact. Data science projects lead the homepage. `/projects/` has category filters and individual project summaries with links to the original work.
+The main navigation is **Home**, **Projects**, **About**, and **Music & more**, plus contact. Data science projects lead the homepage. `/projects/` has category filters and individual project summaries with links to the original work.
 
 `/beyond/` gathers musical performances, teaching and lesson inquiries, the earlier writing archive, and press coverage in one page. Additional material expands with native browser disclosure controls. Earlier writing is presented as an archive rather than a currently updated feed. Individual post URLs remain available for new and old essays.
 
