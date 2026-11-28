@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
+import hashlib
 import json
 import re
 import shutil
@@ -22,6 +23,8 @@ PAGES = {p['slug']: p for p in DATA['pages']}
 E = escape
 NAV = [('/projects/', 'Projects'), ('/about/', 'About'), ('/beyond/', 'Music & more')]
 BUILT = []
+ASSETS = {name: f'/assets/{name}?v={hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]}'
+          for name in ['style.css', 'portfolio.css', 'main.js']}
 
 def content(slug):
     return (ROOT / 'content' / (slug + '.html')).read_text()
@@ -62,7 +65,7 @@ def page(path, title, body, *, active='', description=None, image=None, article=
 <link rel="canonical" href="{E(canonical)}"><meta name="theme-color" content="#f7f5ef">
 <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{E(full_title,quote=True)}"><meta property="og:description" content="{E(desc,quote=True)}"><meta property="og:url" content="{E(canonical)}"><meta property="og:image" content="{E(og_image)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{DATA['favicon']}" type="image/webp">
-<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/portfolio.css"><script src="/assets/main.js" defer></script>
+<link rel="stylesheet" href="{ASSETS['style.css']}"><link rel="stylesheet" href="{ASSETS['portfolio.css']}"><script src="{ASSETS['main.js']}" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Ammy Lin’s writing" href="/feed.xml">
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('</','<\\/')}</script>
 </head><body>{header(active)}<main id="main">{body}</main>{footer()}</body></html>'''
