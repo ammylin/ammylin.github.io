@@ -17,17 +17,17 @@ if (menuButton && navigation) {
 
 const projectFilters = [...document.querySelectorAll('[data-project-filter]')];
 if (projectFilters.length) {
-  const projects = [...document.querySelectorAll('#project-list [data-project-category]')];
+  const groups = [...document.querySelectorAll('#project-list [data-project-group]')];
   const status = document.querySelector('#project-count');
   projectFilters.forEach((button) => {
     button.addEventListener('click', () => {
-      const category = button.dataset.projectFilter;
+      const area = button.dataset.projectFilter;
       projectFilters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
       let count = 0;
-      projects.forEach((project) => {
-        const matches = category === 'all' || project.dataset.projectCategory === category;
-        project.hidden = !matches;
-        if (matches) count++;
+      groups.forEach((group) => {
+        const matches = area === 'all' || group.dataset.projectGroup === area;
+        group.hidden = !matches;
+        if (matches) count += group.querySelectorAll('[data-project-category]').length;
       });
       status.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     });

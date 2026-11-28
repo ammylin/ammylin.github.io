@@ -4,7 +4,7 @@
     "title": "Housing vouchers and neighborhood choice",
     "category": "Statistical analysis",
     "year": "2026",
-    "featured": true,
+    "featured": false,
     "summary": "We studied a change in how housing voucher rent limits are set, and whether it affected where voucher households lived.",
     "tools": [
       "Python",
@@ -54,14 +54,15 @@
     "image_alt": "Project bar chart comparing final test accuracy for static sparse, SET, and RigL training at three sparsity levels",
     "image_caption": "Final test accuracy across methods and sparsity levels. Our notebooks and paper describe the training setup.",
     "image_source": "https://github.com/ammylin/sparse-nn-training/blob/main/img/task_3_all_methods_accuracy.png",
-    "report": "https://github.com/ammylin/sparse-nn-training/blob/main/Final_Paper.pdf"
+    "report": "https://github.com/ammylin/sparse-nn-training/blob/main/Final_Paper.pdf",
+    "featured_order": 3
   },
   {
     "slug": "sparkify-music-recommendations",
     "title": "Sparkify: music recommendations",
     "category": "Data engineering",
     "year": "2025",
-    "featured": true,
+    "featured": false,
     "summary": "A music recommendation pipeline built with Airflow, PostgreSQL, and Streamlit. We used simulated listening data to test how the pieces worked together.",
     "tools": [
       "Airflow",
@@ -190,7 +191,7 @@
     "title": "How oil prices reach the gas pump",
     "category": "Statistical analysis",
     "year": "2026",
-    "featured": false,
+    "featured": true,
     "summary": "We compared how crude oil price changes showed up in retail gasoline prices on the East Coast and in the Midwest.",
     "tools": [
       "R",
@@ -214,14 +215,15 @@
     "image": "/assets/images/regional-energy-prices.webp",
     "image_alt": "Weekly East Coast and Midwest gasoline prices and WTI crude oil prices from 2022 through 2026",
     "image_caption": "The weekly price series used in our analysis. Gasoline is shown in dollars per gallon and crude oil in dollars per barrel.",
-    "image_source": "https://github.com/ammylin/regional-oil-gas-ts/blob/main/img/timeseries.png"
+    "image_source": "https://github.com/ammylin/regional-oil-gas-ts/blob/main/img/timeseries.png",
+    "featured_order": 1
   },
   {
     "slug": "flood-risk-modeling",
     "title": "Modeling flood risk",
     "category": "Machine learning",
     "year": "2026",
-    "featured": false,
+    "featured": true,
     "summary": "For this class project, we used synthetic data to compare flood-risk models and try out payout rules for parametric insurance.",
     "tools": [
       "XGBoost",
@@ -241,7 +243,8 @@
     "credits": "Team: Lingyue Hao, He Jiang, Ammy Lin, Myla Simmons, and Anvita Suresh. Completed for IDS 705: Machine Learning at Duke University.",
     "github": "https://github.com/ammylin/flood-risk-modeling",
     "motif": "risk",
-    "motif_label": "Models and payout rules"
+    "motif_label": "Models and payout rules",
+    "featured_order": 2
   },
   {
     "slug": "credit-risk-simulation",

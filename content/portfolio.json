@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "id": "statistical-modeling",
+      "title": "Time series, risk & statistical modeling",
+      "label": "Time series & risk",
+      "description": "Regional price dynamics, risk simulations, and questions in policy and well-being.",
+      "projects": ["regional-gasoline-prices", "flood-risk-modeling", "housing-mobility", "credit-risk-simulation", "global-happiness"]
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine learning & interpretability",
+      "label": "ML & interpretability",
+      "description": "Neural network training, model explanations, and experiments with language.",
+      "projects": ["sparse-neural-networks", "mechanistic-interpretability", "spelling-corrector", "mental-health-text-classification"]
+    },
+    {
+      "id": "data-engineering",
+      "title": "Data engineering & teaching",
+      "label": "Data engineering & teaching",
+      "description": "Recommendation pipelines, streaming data, and reproducible workflows for students.",
+      "projects": ["sparkify-music-recommendations", "trip-streaming", "data-engineering-teaching"]
+    },
+    {
+      "id": "mathematics-ethics",
+      "title": "Mathematics & data ethics",
+      "label": "Math & data ethics",
+      "description": "Computational number theory and a classroom discussion of genetic-data privacy.",
+      "projects": ["primes-and-quadratic-forms", "dna-dilemma"]
+    }
+  ],
+  "tools": [
+    {"area": "Languages", "items": "Python · R · SQL"},
+    {"area": "Machine learning & interpretation", "items": "PyTorch · scikit-learn · XGBoost · SHAP · LIME"},
+    {"area": "Analysis & reporting", "items": "NumPy · pandas · GeoPandas · Quarto"},
+    {"area": "Pipelines & workflows", "items": "Airflow · PostgreSQL · Streamlit · Docker · GitHub Actions"}
+  ]
+}
