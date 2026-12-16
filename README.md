@@ -1,6 +1,6 @@
 # Peresonal
 
-A personal website with selected projects and a personal page for music, earlier writing, and press. Built for free hosting on GitHub Pages. 
+A personal website with selected projects, a blog, music, and press. Built for free hosting on GitHub Pages.
 
 ## Preview locally
 
@@ -39,16 +39,29 @@ The builder versions CSS and JavaScript URLs using their content hashes so updat
 
 Performance videos use `popularity_rank` in `content/manifest.json`, taken from the YouTube channel’s **Popular** tab. The top three are featured, and the remaining recordings use the same order. `video_popularity_checked_on` records the date of that snapshot; refresh the ranks there when updating the selection.
 
-To add a post, create `content/your-post-slug.html` and add its metadata to the `posts` array in `content/manifest.json`. Keep the newest post first. Rebuild and run the checks. You can also ask Codex to do this in plain English.
+To publish a post, create `content/your-post-slug.html` with the body of the post. The site adds the title and date, so start the file with your opening paragraph. Add an entry to `posts` in `content/manifest.json` using this format. Use `null` for `image` if you don’t have a cover photo.
+
+```json
+{
+  "slug": "your-post-slug",
+  "title": "Your post title",
+  "date": "2026-12-15",
+  "image": null,
+  "excerpt": "A short description of the post.",
+  "minutes": 3
+}
+```
+
+Run the build and checks above, then push both files to `main`. The build uses the publication date to put new posts in the right place on Writing, Music & more, and the RSS feed. You can also give Codex a draft and ask it to prepare or publish the post.
 
 When editing copy, use Ammy’s original essays and About page as the voice reference. Keep her original writing intact unless she asks for edits. New copy should be conversational and specific, with varied sentence lengths and few em dashes. Avoid slogans, repeated sentence patterns, and invented feelings or personal takeaways. Keep project results, limitations, and team contributions accurate.
 
 ## Site structure
 
-The main navigation is **Home**, **Projects**, **About**, and **Music & more**, plus contact. Data science projects lead the homepage. `/projects/` has category filters and individual project summaries with links to the original work.
+The main navigation is **Home**, **Projects**, **About**, **Writing**, and **Music & more**, plus contact. Data science projects lead the homepage. `/projects/` has category filters and individual project summaries with links to the original work.
 
-`/beyond/` gathers musical performances, teaching and lesson inquiries, the earlier writing archive, and press coverage in one page. Additional material expands with native browser disclosure controls. Earlier writing is presented as an archive rather than a currently updated feed. Individual post URLs remain available for new and old essays.
+`/writing/` lists all blog posts, newest first. `/beyond/` gathers musical performances, teaching and lesson inquiries, the three newest posts, and press coverage. Individual posts live at `/<post-slug>/`.
 
-The former `/blog/`, `/media/`, `/lessons/`, `/press/`, and `/events-gigs/` pages now redirect to the appropriate section of `/beyond/`. GitHub Pages serves these as HTML refresh redirects with a visible fallback link and a canonical URL. The site does not depend on JavaScript for these redirects or disclosure controls.
+`/blog/` redirects to `/writing/`. `/media/`, `/lessons/`, `/press/`, and `/events-gigs/` redirect to the appropriate section of `/beyond/`. These are HTML refresh redirects with a fallback link and a canonical URL.
 
 The portfolio includes 14 projects and teaching examples selected from public repositories, including collaborative work with Ammy named as a coauthor. The homepage features oil/gas time series, flood-risk modeling, and sparse neural network training. The full index groups projects into statistical modeling, machine learning and interpretability, data engineering and teaching, and mathematics and data ethics, with a filter for each group. Personal photos appear beside the homepage background and music sections. Descriptions distinguish collaborative work, classroom simulations, and synthetic datasets. Images on case-study pages link to their original repository figures. Update the project file when adding results or changing role descriptions; avoid presenting experimental results as production deployments.
