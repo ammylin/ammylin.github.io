@@ -18,10 +18,10 @@ PROJECTS = json.loads((ROOT / 'content/projects.json').read_text())
 PORTFOLIO = json.loads((ROOT / 'content/portfolio.json').read_text())
 EXPERIENCE = json.loads((ROOT / 'content/experience.json').read_text())
 BASE = CONFIG['url'].rstrip('/')
-POSTS = DATA['posts']
+POSTS = sorted(DATA['posts'], key=lambda post: post['date'], reverse=True)
 PAGES = {p['slug']: p for p in DATA['pages']}
 E = escape
-NAV = [('/', 'Home'), ('/projects/', 'Projects'), ('/about/', 'About'), ('/beyond/', 'Music & more')]
+NAV = [('/', 'Home'), ('/projects/', 'Projects'), ('/about/', 'About'), ('/writing/', 'Writing'), ('/beyond/', 'Music & more')]
 BUILT = []
 ASSETS = {name: f'/assets/{name}?v={hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]}'
           for name in ['style.css', 'portfolio.css', 'main.js']}
@@ -128,6 +128,16 @@ def performance_card(video):
 def writing_row(post):
     return f'<li><a href="/{post["slug"]}/"><span>{E(post["title"])}</span>{arrow()}</a><time datetime="{post["date"]}">{date_label(post["date"])}</time></li>'
 
+def build_writing():
+    intro = page_intro('My blog', 'Writing', 'I write about things I’m learning, questions I’m thinking through, and experiences I want to remember.')
+    rows = ''.join(writing_row(post) for post in POSTS)
+    body = f'''<section class="wrap narrow">
+    {intro}
+    <ul class="writing-list" aria-label="Posts, newest first">{rows}</ul>
+    <div class="project-source-note"><a class="text-link" href="/feed.xml">Subscribe with RSS {arrow()}</a></div>
+    </section>'''
+    page('/writing/', 'Writing', body, active='/writing/', description='Essays and notes by Ammy Lin.')
+
 def build_beyond():
     videos=sorted(DATA['videos'], key=lambda video: video.get('popularity_rank', float('inf')))
     selected=videos[:3]
@@ -135,13 +145,11 @@ def build_beyond():
     lessons=content('lessons')
     lessons=re.sub(r"<p>I'm currently based.*?</p>", '<p>If you’re interested in lessons, please get in touch to ask about availability.</p>', lessons, flags=re.DOTALL)
     lessons=lessons.replace('the form below','the lesson interest form').replace('https://ammylin.com/media/','/beyond/#music').replace('https://ammylin.com/press/','/beyond/#press')
-    years=sorted({post['date'][:4] for post in POSTS})
-    archive_years=years[0] if len(years)==1 else years[0]+'–'+years[-1]
-    body=f'''<section class="wrap beyond-page">{page_intro('Music &amp; writing','Music, writing,<br><em>and more.</em>', 'Music has been part of my life since I was young. I also write here occasionally, usually about things I’ve been thinking about or experiences I want to remember.')}<nav class="beyond-jumps" aria-label="On this page"><a href="#music">Music</a><a href="#writing">Writing archive</a><a href="#press">Press &amp; features</a></nav><section class="beyond-section" id="music"><div class="section-heading"><div><p class="eyebrow">Piano · Flute · Viola · Dizi</p><h2>Music<span class="brand-dot">.</span></h2></div><a class="text-link" href="https://www.youtube.com/@ammy-lin">YouTube {arrow()}</a></div><p class="beyond-intro">Here’s a little about how I got started, followed by some recordings.</p>{content("music-journey")}<h3 class="recordings-heading" id="performances">Most-watched performances</h3><div class="video-grid">{''.join(performance_card(v) for v in selected)}</div><details class="personal-details"><summary>More performances <span>{len(remaining)} recordings</span></summary><div class="video-grid expanded-videos">{''.join(performance_card(v) for v in remaining)}</div></details><details class="personal-details" id="lessons"><summary>Teaching &amp; lesson inquiries</summary><div class="prose teaching-story">{lessons}</div></details></section><section class="beyond-section" id="writing"><div class="section-heading"><div><p class="eyebrow">From the blog</p><h2>Writing<span class="brand-dot">.</span></h2></div><span class="archive-years">{archive_years}</span></div><p class="beyond-intro">A place to share my thoughts and document my growth. I don’t write here as often as I’d like, but I’m glad to have these posts to look back on.</p><ul class="writing-list">{''.join(writing_row(p) for p in POSTS[:3])}</ul><details class="personal-details"><summary>More from the archive <span>{len(POSTS)-3} essays</span></summary><ul class="writing-list">{''.join(writing_row(p) for p in POSTS[3:])}</ul></details></section><section class="beyond-section" id="press"><p class="eyebrow">In the news</p><h2>Press &amp; features<span class="brand-dot">.</span></h2><p class="beyond-intro">A few articles and interviews about my music and other experiences.</p><details class="personal-details"><summary>Browse press coverage</summary><div class="prose press-list">{content('press')}</div></details></section></section>'''
-    page('/beyond/','Music & more',body,active='/beyond/',description='My musical background, some performances, and earlier blog posts about what I’ve been learning and thinking about.')
+    body=f'''<section class="wrap beyond-page">{page_intro('Music &amp; writing','Music, writing,<br><em>and more.</em>', 'Music has been part of my life since I was young. I also write here occasionally, usually about things I’ve been thinking about or experiences I want to remember.')}<nav class="beyond-jumps" aria-label="On this page"><a href="#music">Music</a><a href="#writing">Writing</a><a href="#press">Press &amp; features</a></nav><section class="beyond-section" id="music"><div class="section-heading"><div><p class="eyebrow">Piano · Flute · Viola · Dizi</p><h2>Music<span class="brand-dot">.</span></h2></div><a class="text-link" href="https://www.youtube.com/@ammy-lin">YouTube {arrow()}</a></div><p class="beyond-intro">Here’s a little about how I got started, followed by some recordings.</p>{content("music-journey")}<h3 class="recordings-heading" id="performances">Most-watched performances</h3><div class="video-grid">{''.join(performance_card(v) for v in selected)}</div><details class="personal-details"><summary>More performances <span>{len(remaining)} recordings</span></summary><div class="video-grid expanded-videos">{''.join(performance_card(v) for v in remaining)}</div></details><details class="personal-details" id="lessons"><summary>Teaching &amp; lesson inquiries</summary><div class="prose teaching-story">{lessons}</div></details></section><section class="beyond-section" id="writing"><div class="section-heading"><h2>Recent writing</h2><a class="text-link" href="/writing/">All posts {arrow()}</a></div><ul class="writing-list">{''.join(writing_row(p) for p in POSTS[:3])}</ul></section><section class="beyond-section" id="press"><p class="eyebrow">In the news</p><h2>Press &amp; features<span class="brand-dot">.</span></h2><p class="beyond-intro">A few articles and interviews about my music and other experiences.</p><details class="personal-details"><summary>Browse press coverage</summary><div class="prose press-list">{content('press')}</div></details></section></section>'''
+    page('/beyond/','Music & more',body,active='/beyond/',description='My musical background, some performances, and my blog posts about what I’ve been learning and thinking about.')
 
 def build_legacy_routes():
-    routes={'/blog/':('Writing archive','/beyond/#writing'),'/media/':('Music','/beyond/#music'),'/lessons/':('Music lessons','/beyond/#lessons'),'/press/':('Press','/beyond/#press'),'/events-gigs/':('Performance inquiries','/beyond/#music'),'/about-me/':('About','/about/')}
+    routes={'/blog/':('Writing','/writing/'),'/media/':('Music','/beyond/#music'),'/lessons/':('Music lessons','/beyond/#lessons'),'/press/':('Press','/beyond/#press'),'/events-gigs/':('Performance inquiries','/beyond/#music'),'/about-me/':('About','/about/')}
     for path,(label,target) in routes.items():
         body=f'<section class="wrap narrow">{page_intro("Moved page",E(label))}<p class="page-deck">You can now find this on the page linked below.</p><a class="button" href="{target}">Continue to {E(label.lower())} {arrow()}</a></section>'
         page(path,label,body,active='/beyond/',redirect=target)
@@ -156,7 +164,7 @@ def home():
     <section class="tools-section wrap" aria-labelledby="tools-heading"><div><p class="eyebrow">Across these projects</p><h2 id="tools-heading">Tools I use<span class="brand-dot">.</span></h2></div><dl class="tools-list">{tools}</dl></section>
     <section class="lately-section wrap" aria-labelledby="lately-heading"><div class="section-heading"><div><p class="eyebrow">Lately</p><h2 id="lately-heading">What I’ve been up to<span class="brand-dot">.</span></h2></div><a class="text-link" href="/about/#experience">My experience {arrow()}</a></div><div class="lately-grid"><a href="/about/#experience"><p class="eyebrow">Research · TRUST Lab</p><h3>LLM agent research</h3><p>I’m studying how language-model agents’ public statements compare with what they actually do in a negotiation.</p><span class="lately-link">More about my research {arrow()}</span></a><a href="/about/#experience"><p class="eyebrow">Teaching · Duke</p><h3>Data engineering TA</h3><p>I hold office hours and lead demos for IDS 706: Data Engineering Systems at Duke.</p><span class="lately-link">More about teaching {arrow()}</span></a><a href="/about/#experience"><p class="eyebrow">Summer 2026 · Liberty Mutual</p><h3>Data science internship</h3><p>Over the summer of 2026, I worked on insurance models using claim photos and structured data at Liberty Mutual.</p><span class="lately-link">About my internship {arrow()}</span></a></div></section>
     <section class="background-note wrap"><figure class="background-photo"><img src="{DATA['landscape']}" alt="Ammy sitting on a rocky shoreline, looking out over the water" width="1600" height="1280" loading="lazy" decoding="async"></figure><div><p class="eyebrow">My background</p><h2>A little<br><em>about me.</em></h2><p>I graduated from Carleton College with majors in mathematics and Chinese and a minor in music performance. While I was there, I worked with other students on math, writing, and public speaking. Teaching has continued to be part of my life since then, both in music lessons and now at Duke.</p><a class="text-link" href="/about/">More about me {arrow()}</a></div></section>
-    <section class="beyond-teaser wrap"><div class="beyond-teaser-copy"><p class="eyebrow">Outside of data science</p><h2>Music, writing,<br><em>and other things.</em></h2><p>I started with piano, then took up flute and viola in sixth grade. In college, I joined the Chinese Music Ensemble and began learning the dizi (Chinese bamboo flute). You can find a few performances here, along with some of my earlier writing.</p><a class="text-link" href="/beyond/">Music &amp; writing {arrow()}</a></div><figure class="teaser-music-photo"><img src="/assets/images/ammy-lin-dizi-studio.webp" alt="Ammy playing dizi in a recording studio" width="1600" height="899" loading="lazy" decoding="async"></figure></section>
+    <section class="beyond-teaser wrap"><div class="beyond-teaser-copy"><p class="eyebrow">Outside of data science</p><h2>Music, writing,<br><em>and other things.</em></h2><p>I started with piano, then took up flute and viola in sixth grade. In college, I joined the Chinese Music Ensemble and began learning the dizi (Chinese bamboo flute). You can find a few performances here, along with some of my writing.</p><a class="text-link" href="/beyond/">Music &amp; writing {arrow()}</a></div><figure class="teaser-music-photo"><img src="/assets/images/ammy-lin-dizi-studio.webp" alt="Ammy playing dizi in a recording studio" width="1600" height="899" loading="lazy" decoding="async"></figure></section>
     <section class="hello-section wrap"><p class="eyebrow">Get in touch</p><h2>Feel free to<br><em>say hello!</em></h2><p>If you’d like to connect or chat, you can reach me by email.</p><a class="text-link" href="/contact/">Get in touch {arrow()}</a></section>"""
     page('/','',body,active='/')
 
@@ -181,12 +189,12 @@ def build_about():
 def build_articles():
     for p in POSTS:
         related=[q for q in POSTS if q['slug']!=p['slug']][:2]
-        body=f'''<article class="wrap article-wrap"><a class="text-link back-link" href="/beyond/#writing">← All writing</a><header class="article-header"><p class="eyebrow">From the blog</p><h1>{E(p['title'])}</h1><p class="post-meta"><time datetime="{p['date']}">{date_label(p['date'])}</time><span>{p['minutes']} min read</span></p></header><div class="prose article-body">{content(p['slug'])}</div><div class="article-signoff"><p>Thanks for reading!</p><span>Ammy</span><a class="text-link rss-link" href="/feed.xml">Subscribe with RSS {arrow()}</a></div><section class="related"><p class="eyebrow">Other posts</p><div class="related-grid">{''.join(f'<a href="/{q["slug"]}/">{E(q["title"])} {arrow()}</a>' for q in related)}</div></section></article>'''
-        page('/'+p['slug']+'/',p['title'],body,active='/beyond/',description=p['excerpt'],image=p['image'],article=p)
+        body=f'''<article class="wrap article-wrap"><a class="text-link back-link" href="/writing/">← All writing</a><header class="article-header"><p class="eyebrow">From the blog</p><h1>{E(p['title'])}</h1><p class="post-meta"><time datetime="{p['date']}">{date_label(p['date'])}</time><span>{p['minutes']} min read</span></p></header><div class="prose article-body">{content(p['slug'])}</div><div class="article-signoff"><p>Thanks for reading!</p><span>Ammy</span><a class="text-link rss-link" href="/feed.xml">Subscribe with RSS {arrow()}</a></div><section class="related"><p class="eyebrow">Other posts</p><div class="related-grid">{''.join(f'<a href="/{q["slug"]}/">{E(q["title"])} {arrow()}</a>' for q in related)}</div></section></article>'''
+        page('/'+p['slug']+'/',p['title'],body,active='/writing/',description=p['excerpt'],image=p['image'],article=p)
 
 def build_contact():
     email=E(CONFIG['email'])
-    body=f"""<section class="wrap contact-page">{page_intro('Contact','Say hello!', 'You’re welcome to reach out about data science, music, lessons, or anything else you’d like to chat about.')}<a class="email-link" href="mailto:{email}">{email} {arrow()}</a><div class="contact-options"><div><p class="eyebrow">Find me online</p><p>Find project code on GitHub, or connect on LinkedIn for more about my experience.</p><div class="contact-profile-links"><a class="text-link" href="https://github.com/ammylin">GitHub {arrow()}</a><a class="text-link" href="https://www.linkedin.com/in/ammy-lin/">LinkedIn {arrow()}</a></div></div><div><p class="eyebrow">Music &amp; writing</p><p>You can listen to some performances, read earlier blog posts, or ask about music lessons here.</p><a class="text-link" href="/beyond/">Music &amp; more {arrow()}</a></div></div></section>"""
+    body=f"""<section class="wrap contact-page">{page_intro('Contact','Say hello!', 'You’re welcome to reach out about data science, music, lessons, or anything else you’d like to chat about.')}<a class="email-link" href="mailto:{email}">{email} {arrow()}</a><div class="contact-options"><div><p class="eyebrow">Find me online</p><p>Find project code on GitHub, or connect on LinkedIn for more about my experience.</p><div class="contact-profile-links"><a class="text-link" href="https://github.com/ammylin">GitHub {arrow()}</a><a class="text-link" href="https://www.linkedin.com/in/ammy-lin/">LinkedIn {arrow()}</a></div></div><div><p class="eyebrow">Music &amp; writing</p><p>You can listen to some performances, read my blog posts, or ask about music lessons here.</p><a class="text-link" href="/beyond/">Music &amp; more {arrow()}</a></div></div></section>"""
     page('/contact/','Contact',body,active='/contact/')
 
 def build_feeds():
@@ -198,7 +206,7 @@ def build_feeds():
     (OUT/'sitemap.xml').write_bytes(ET.tostring(sitemap,encoding='utf-8',xml_declaration=True))
     (OUT/'robots.txt').write_text('User-agent: *\nDisallow: /\n' if CONFIG.get('preview') else f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
     rss=ET.Element('rss',version='2.0'); channel=ET.SubElement(rss,'channel')
-    for tag,val in [('title','Ammy Lin’s blog'),('link',BASE+'/beyond/#writing'),('description',CONFIG['description']),('language','en-us')]: ET.SubElement(channel,tag).text=val
+    for tag,val in [('title','Ammy Lin’s blog'),('link',BASE+'/writing/'),('description',CONFIG['description']),('language','en-us')]: ET.SubElement(channel,tag).text=val
     for p in POSTS:
         item=ET.SubElement(channel,'item')
         for tag,val in [('title',p['title']),('link',BASE+'/'+p['slug']+'/'),('guid',BASE+'/'+p['slug']+'/'),('description',p['excerpt']),('pubDate',datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y %H:%M:%S +0000'))]: ET.SubElement(item,tag).text=val
@@ -213,7 +221,7 @@ def main():
     OUT.mkdir()
     shutil.copytree(ROOT/'assets',OUT/'assets')
     (OUT/'.nojekyll').touch()
-    home(); build_projects(); build_about(); build_articles(); build_beyond(); build_contact(); build_legacy_routes()
+    home(); build_projects(); build_about(); build_writing(); build_articles(); build_beyond(); build_contact(); build_legacy_routes()
     page('/404.html','Page not found',f'<section class="wrap narrow">{page_intro("Page not found","This page isn’t here.","The link may have changed. You can head back to the homepage or look through my projects below.")}<a class="button" href="/">Back home {arrow()}</a><a class="text-link" href="/projects/">See my projects {arrow()}</a></section>')
     build_feeds()
     if not CONFIG.get('preview'):
